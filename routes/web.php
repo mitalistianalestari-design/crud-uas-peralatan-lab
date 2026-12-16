@@ -38,4 +38,13 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     Route::resource('peralatan', PeralatanLabController::class)
         ->parameters(['peralatan' => 'peralatanLab']);
 
+    Route::get('/storage/{path}', function (string $path) {
+    $base = realpath(storage_path('app/public'));
+    $file = realpath($base . '/' . $path);
+
+    abort_unless($file && str_starts_with($file, $base) && is_file($file), 404);
+
+    return response()->file($file);
+})->where('path', '.*');    
+
 });
